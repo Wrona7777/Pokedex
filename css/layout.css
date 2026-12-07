@@ -1,0 +1,85 @@
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s) var(--space-m);
+    padding: var(--space-m);
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+}
+
+.logo {
+    margin: 0;
+    font-size: 1.75rem;
+}
+
+.nav-list {
+    display: flex;
+    gap: var(--space-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-list a {
+    color: var(--color-on-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.page {
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: var(--space-m);
+}
+
+.panel {
+    padding: var(--space-m);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+}
+
+.pokemon-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-s);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+    margin-top: var(--space-m);
+}
+
+.page-info {
+    margin: 0;
+    font-weight: 600;
+}
+
+.site-footer {
+    padding: var(--space-l) var(--space-m);
+    color: var(--color-muted);
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+@media (min-width: 600px) {
+    .page,
+    .panel {
+        padding: var(--space-l);
+    }
+
+    .pokemon-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

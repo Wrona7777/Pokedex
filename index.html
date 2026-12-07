@@ -1,11 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokédex</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1 class="logo">Pokédex</h1>
+      <nav aria-label="Menu główne">
+        <ul class="nav-list">
+          <li><a href="#pokedex">Pokémony</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section id="pokedex" class="panel" aria-labelledby="pokedex-title">
+        <h2 id="pokedex-title">Pokémony</h2>
+
+        <p id="list-status" class="status" role="status"></p>
+        <ul id="pokemon-list" class="pokemon-list"></ul>
+
+        <nav class="pagination" aria-label="Strony listy">
+          <button type="button" id="prev-page" class="button">Poprzednia</button>
+          <p id="page-info" class="page-info"></p>
+          <button type="button" id="next-page" class="button">Następna</button>
+        </nav>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Dane: <a href="https://pokeapi.co/">PokeAPI</a></p>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
 </html>

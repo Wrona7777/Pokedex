@@ -1,0 +1,54 @@
+.button {
+    padding: var(--space-s) var(--space-l);
+    border: none;
+    border-radius: 999px;
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.status {
+    margin: var(--space-m) 0;
+    color: var(--color-muted);
+    font-weight: 600;
+}
+
+.status:empty {
+    display: none;
+}
+
+.status[data-state="error"] {
+    color: var(--color-error);
+}
+
+.tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-s);
+    border-radius: var(--radius);
+    background: var(--color-surface-alt);
+}
+
+.tile img {
+    width: 96px;
+    height: 96px;
+    image-rendering: pixelated;
+}
+
+.tile-number {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+}
+
+.tile-name {
+    font-weight: 600;
+    text-transform: capitalize;
+}

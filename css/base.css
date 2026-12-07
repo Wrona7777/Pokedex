@@ -1,0 +1,59 @@
+:root {
+    /* kolory */
+    --color-primary: #d62828;      /* główny czerwony: nagłówek strony, przyciski, linki */
+    --color-bg: #f3f4f7;           /* jasnoszare tło całej strony */
+    --color-surface: #ffffff;      /* białe tło paneli*/
+    --color-surface-alt: #eceef3;  /* szare tło*/
+    --color-text: #1e2330;         /* podstawowy kolor tekstu*/
+    --color-muted: #5d6474;        /* przygaszony tekst*/
+    --color-error: #c1121f;        /* czerwony komunikat błędu, gdy API nie odpowie, na przyszły error handling */
+    --color-on-primary: #ffffff;   /* tekst NA czerwonym tle: napisy w nagłówku i na przyciskach */
+
+    /* rodzaje odstępów */
+    --space-xs: 0.25rem;  /* ~4px  – bardzo mały: odstęp między obrazkiem, numerem i nazwą w kafelku */
+    --space-s: 0.5rem;    /* ~8px  – mały: odstęp między kafelkami, przyciskami */
+    --space-m: 1rem;      /* ~16px – średni: marginesy akapitów, padding na telefonie */
+    --space-l: 1.5rem;    /* ~24px – duży: padding panelu na większych ekranach, stopka */
+
+    /* dodatkowe */
+    --radius: 0.75rem;    /* zaokrąglenie rogów paneli i kafelków (~12px) */
+    --font: system-ui, "Segoe UI", Roboto, Arial, sans-serif; /* Czcionki, jezeli nie ma pierwszej to następna... */
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    line-height: 1.5;
+    color: var(--color-text);
+    background: var(--color-bg);
+}
+
+h1,
+h2 {
+    margin: 0 0 var(--space-m);
+    line-height: 1.2;
+}
+
+p {
+    margin: 0 0 var(--space-m);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--color-primary);
+}
+
+button {
+    font: inherit;
+}
