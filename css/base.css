@@ -1,6 +1,7 @@
 :root {
     /* kolory */
     --color-primary: #d62828;      /* główny czerwony: nagłówek strony, przyciski, linki */
+    --color-primary-dark: #a81f1f; 
     --color-bg: #f3f4f7;           /* jasnoszare tło całej strony */
     --color-surface: #ffffff;      /* białe tło paneli*/
     --color-surface-alt: #eceef3;  /* szare tło*/
@@ -8,6 +9,8 @@
     --color-muted: #5d6474;        /* przygaszony tekst*/
     --color-error: #c1121f;        /* czerwony komunikat błędu, gdy API nie odpowie, na przyszły error handling */
     --color-on-primary: #ffffff;   /* tekst NA czerwonym tle: napisy w nagłówku i na przyciskach */
+    --color-border: #d3d7df;
+    --color-accent: #ffcb05;
 
     /* rodzaje odstępów */
     --space-xs: 0.25rem;  /* ~4px  – bardzo mały: odstęp między obrazkiem, numerem i nazwą w kafelku */
@@ -18,12 +21,19 @@
     /* dodatkowe */
     --radius: 0.75rem;    /* zaokrąglenie rogów paneli i kafelków (~12px) */
     --font: system-ui, "Segoe UI", Roboto, Arial, sans-serif; /* Czcionki, jezeli nie ma pierwszej to następna... */
+    --transition: 0.2s ease;
+    --radius-round: 999px;
+    --shadow: 0 2px 10px rgb(0 0 0 / 0.08);
 }
 
 *,
 *::before,
 *::after {
     box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 body {
@@ -35,7 +45,9 @@ body {
 }
 
 h1,
-h2 {
+h2,
+h3,
+h4 {
     margin: 0 0 var(--space-m);
     line-height: 1.2;
 }
@@ -54,6 +66,46 @@ a {
     color: var(--color-primary);
 }
 
-button {
+button,
+input,
+select,
+textarea {
     font: inherit;
+}
+
+label,
+legend {
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: var(--space-s) var(--space-m);
+    border: 2px solid var(--color-border);
+    border-radius: calc(var(--radius) / 2);
+    color: inherit;
+    background: var(--color-surface);
+    transition: border-color var(--transition);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--color-primary);
+}
+
+textarea {
+    resize: vertical;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.muted {
+    color: var(--color-muted);
 }

@@ -28,16 +28,36 @@
     text-decoration: none;
 }
 
+.nav-list a:hover {
+    text-decoration: underline;
+}
+
 .page {
+    display: grid;
+    gap: var(--space-l);
     max-width: 75rem;
     margin: 0 auto;
     padding: var(--space-m);
 }
 
 .panel {
+    min-width: 0;
     padding: var(--space-m);
     border-radius: var(--radius);
     background: var(--color-surface);
+    box-shadow: var(--shadow);
+}
+
+.search-form {
+    display: grid;
+    gap: var(--space-m);
+    margin-bottom: var(--space-m);
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
 }
 
 .pokemon-list {
@@ -63,6 +83,32 @@
     font-weight: 600;
 }
 
+.team-form {
+    display: grid;
+    gap: var(--space-m);
+    margin-bottom: var(--space-l);
+}
+
+.details {
+    width: min(100% - 2rem, 30rem);
+    padding: var(--space-l);
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.details::backdrop {
+    background: rgb(0 0 0 / 0.55);
+}
+
+.dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-s);
+    margin-top: var(--space-m);
+}
+
 .site-footer {
     padding: var(--space-l) var(--space-m);
     color: var(--color-muted);
@@ -74,12 +120,32 @@
 }
 
 @media (min-width: 600px) {
+    .site-header {
+        padding: var(--space-m) var(--space-l);
+    }
+
     .page,
     .panel {
         padding: var(--space-l);
     }
 
+    .search-form {
+        grid-template-columns: 1fr auto;
+        align-items: end;
+    }
+
     .pokemon-list {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .page {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .pokemon-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }

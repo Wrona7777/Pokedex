@@ -14,6 +14,7 @@
       <nav aria-label="Menu główne">
         <ul class="nav-list">
           <li><a href="#pokedex">Pokémony</a></li>
+          <li><a href="#teams">Drużyny</a></li>
         </ul>
       </nav>
     </header>
@@ -22,16 +23,65 @@
       <section id="pokedex" class="panel" aria-labelledby="pokedex-title">
         <h2 id="pokedex-title">Pokémony</h2>
 
+        <form id="search-form" class="search-form">
+          <div class="field">
+            <label for="search-query">Nazwa lub numer</label>
+            <input id="search-query" name="query" type="search" placeholder="np. pikachu albo 25" autocomplete="off" />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="button">Szukaj</button>
+            <button type="reset" class="button button-secondary">Wyczyść</button>
+          </div>
+        </form>
+
         <p id="list-status" class="status" role="status"></p>
         <ul id="pokemon-list" class="pokemon-list"></ul>
 
-        <nav class="pagination" aria-label="Strony listy">
+        <nav id="pagination" class="pagination" aria-label="Strony listy">
           <button type="button" id="prev-page" class="button">Poprzednia</button>
           <p id="page-info" class="page-info"></p>
           <button type="button" id="next-page" class="button">Następna</button>
         </nav>
       </section>
+
+      <section id="teams" class="panel" aria-labelledby="teams-title">
+        <h2 id="teams-title">Drużyny</h2>
+
+        <h3>Nowa drużyna</h3>
+        <form id="team-form" class="team-form">
+          <div class="field">
+            <label for="team-name">Nazwa drużyny</label>
+            <input id="team-name" name="name" type="text" required minlength="3" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="team-description">Opis (opcjonalnie)</label>
+            <textarea id="team-description" name="description" rows="3"></textarea>
+          </div>
+          <fieldset class="draft">
+            <legend>Skład: <span id="draft-count">0</span>/6</legend>
+            <p id="draft-empty" class="muted">Otwórz Pokémona z listy i kliknij „Dodaj do drużyny”.</p>
+            <ul id="draft-list" class="member-list"></ul>
+          </fieldset>
+          <p id="team-message" class="message" role="alert"></p>
+          <button type="submit" class="button">Zapisz drużynę</button>
+        </form>
+
+        <h3>Zapisane drużyny</h3>
+        <p id="teams-empty" class="muted">Nie masz jeszcze żadnej drużyny.</p>
+        <ul id="team-list" class="team-list"></ul>
+      </section>
     </main>
+
+    <dialog id="details" class="details" aria-label="Szczegóły Pokémona">
+      <p id="details-status" class="status" role="status"></p>
+      <pokemon-card id="card" hidden></pokemon-card>
+      <div class="dialog-actions">
+        <button type="button" id="add-member" class="button">Dodaj do drużyny</button>
+        <form method="dialog">
+          <button type="submit" class="button button-secondary">Zamknij</button>
+        </form>
+      </div>
+    </dialog>
 
     <footer class="site-footer">
       <p>Dane: <a href="https://pokeapi.co/">PokeAPI</a></p>
