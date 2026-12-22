@@ -1,23 +1,51 @@
-import { load, save } from './storage.js';
+import { isObject, load, save } from './storage.js';
 
 export const TEAM_SIZE = 6;
 
 const STORAGE_KEY = 'pokedex-state';
 
-const saved = load(STORAGE_KEY, {});
+function isPokemon(value) {
+    return (
+        isObject(value) &&
+        Number.isInteger(value.id) &&
+        typeof value.name === 'string' &&
+        typeof value.sprite === 'string'
+    );
+}
+
+function isTeam(value) {
+    return (
+        isObject(value) &&
+        Number.isInteger(value.id) &&
+        typeof value.name === 'string' &&
+        typeof value.description === 'string' &&
+        Array.isArray(value.members) &&
+        value.members.every(isPokemon)
+    );
+}
+
+function readSaved() {
+    const saved = load(STORAGE_KEY, {}, isObject);
+
+    return {
+        page: Number.isInteger(saved.page) && saved.page >= 0 ? saved.page : 0,
+        query: typeof saved.query === 'string' ? saved.query : '',
+        type: typeof saved.type === 'string' ? saved.type : '',
+        draft: Array.isArray(saved.draft) ? saved.draft.filter(isPokemon).slice(0, TEAM_SIZE) : [],
+        teams: Array.isArray(saved.teams) ? saved.teams.filter(isTeam) : [],
+    };
+}
 
 class Store {
     #state = {
-        page: saved.page ?? 0,
-        query: saved.query ?? '',
+        ...readSaved(),
         list: [],
         count: 0,
         status: 'idle',
+        types: [],
         detailsStatus: 'closed',
         detailsName: null,
         selected: null,
-        draft: saved.draft ?? [],
-        teams: saved.teams ?? [],
         message: '',
     };
 
@@ -35,8 +63,8 @@ class Store {
     #setState(changes) {
         this.#state = { ...this.#state, ...changes };
 
-        const { page, query, draft, teams } = this.#state;
-        save(STORAGE_KEY, { page, query, draft, teams });
+        const { page, query, type, draft, teams } = this.#state;
+        save(STORAGE_KEY, { page, query, type, draft, teams });
 
         this.#listeners.forEach((listener) => listener(this.#state));
     }
@@ -45,8 +73,8 @@ class Store {
         this.#setState({ page });
     }
 
-    setQuery(query) {
-        this.#setState({ query, page: 0 });
+    setFilters({ query, type }) {
+        this.#setState({ query, type, page: 0 });
     }
 
     startLoading() {
@@ -59,6 +87,10 @@ class Store {
 
     setError() {
         this.#setState({ status: 'error', list: [] });
+    }
+
+    setTypes(types) {
+        this.#setState({ types });
     }
 
     openDetails(name) {
@@ -86,10 +118,14 @@ class Store {
         this.#setState({ detailsStatus: 'closed', detailsName: null, selected: null });
     }
 
-    addMember(pokemon) {
+    toggleMember(pokemon) {
         const { draft } = this.#state;
 
-        if (draft.length >= TEAM_SIZE || draft.some((member) => member.id === pokemon.id)) {
+        if (draft.some((member) => member.id === pokemon.id)) {
+            this.removeMember(pokemon.id);
+            return;
+        }
+        if (draft.length >= TEAM_SIZE) {
             return;
         }
 
@@ -115,6 +151,10 @@ class Store {
         const team = { id: Date.now(), name, description, members: draft };
         this.#setState({ teams: [...teams, team], draft: [], message: '' });
         return true;
+    }
+
+    removeTeam(id) {
+        this.#setState({ teams: this.#state.teams.filter((team) => team.id !== id) });
     }
 }
 

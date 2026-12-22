@@ -7,10 +7,11 @@ const pagination = document.querySelector('#pagination');
 const pageInfo = document.querySelector('#page-info');
 const prevButton = document.querySelector('#prev-page');
 const nextButton = document.querySelector('#next-page');
+const typeSelect = document.querySelector('#type-filter');
+const allTypesOption = typeSelect.querySelector('option');
 const dialog = document.querySelector('#details');
 const detailsStatus = document.querySelector('#details-status');
 const card = document.querySelector('#card');
-const addButton = document.querySelector('#add-member');
 const draftCount = document.querySelector('#draft-count');
 const draftEmpty = document.querySelector('#draft-empty');
 const draftList = document.querySelector('#draft-list');
@@ -21,7 +22,7 @@ const teamList = document.querySelector('#team-list');
 const LIST_MESSAGES = {
     loading: 'Ładowanie Pokémonów…',
     error: 'Nie udało się pobrać danych z PokeAPI. Sprawdź połączenie i spróbuj ponownie.',
-    empty: 'Brak wyników dla tej nazwy.',
+    empty: 'Brak wyników. Zmień nazwę albo typ.',
 };
 
 const DETAILS_MESSAGES = {
@@ -100,15 +101,29 @@ function createTeam(team) {
     members.className = 'member-list';
     members.append(...team.members.map((member) => createMember(member, false)));
 
-    article.append(title, description, members);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'button button-secondary';
+    button.dataset.teamId = team.id;
+    button.textContent = 'Usuń drużynę';
+
+    article.append(title, description, members, button);
     item.append(article);
     return item;
+}
+
+function createOption(type) {
+    const option = document.createElement('option');
+    option.value = type;
+    option.textContent = type;
+    return option;
 }
 
 function renderList(state) {
     const key = state.status === 'ready' && state.list.length === 0 ? 'empty' : state.status;
     listStatus.textContent = LIST_MESSAGES[key] ?? '';
     listStatus.dataset.state = key;
+    list.setAttribute('aria-busy', state.status === 'loading');
 
     if (changed(state, 'list')) {
         list.replaceChildren(...state.list.map(createTile));
@@ -125,14 +140,9 @@ function renderPagination(state) {
     nextButton.disabled = loading || state.page >= pages - 1;
 }
 
-function addButtonLabel(inTeam, full) {
-    if (inTeam) {
-        return 'Już w drużynie';
-    }
-    if (full) {
-        return 'Drużyna jest pełna';
-    }
-    return 'Dodaj do drużyny';
+function renderTypes(state) {
+    typeSelect.replaceChildren(allTypesOption, ...state.types.map(createOption));
+    typeSelect.value = state.type;
 }
 
 function renderDetails(state) {
@@ -146,16 +156,12 @@ function renderDetails(state) {
     detailsStatus.textContent = DETAILS_MESSAGES[state.detailsStatus] ?? '';
     detailsStatus.dataset.state = state.detailsStatus;
     card.hidden = state.detailsStatus !== 'ready';
-    addButton.hidden = state.detailsStatus !== 'ready';
 
     if (state.selected && card.pokemon !== state.selected) {
         card.pokemon = state.selected;
     }
-
-    const inTeam = state.draft.some((member) => member.id === state.selected?.id);
-    const full = state.draft.length >= TEAM_SIZE;
-    addButton.disabled = inTeam || full;
-    addButton.textContent = addButtonLabel(inTeam, full);
+    card.toggleAttribute('in-team', state.draft.some((member) => member.id === state.selected?.id));
+    card.toggleAttribute('team-full', state.draft.length >= TEAM_SIZE);
 
     if (!dialog.open) {
         dialog.showModal();
@@ -180,6 +186,9 @@ function render(state) {
     }
     if (changed(state, 'page', 'count', 'status', 'query')) {
         renderPagination(state);
+    }
+    if (changed(state, 'types')) {
+        renderTypes(state);
     }
     if (changed(state, 'detailsStatus', 'selected', 'draft')) {
         renderDetails(state);
