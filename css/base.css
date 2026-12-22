@@ -7,7 +7,8 @@
     --color-surface-alt: #eceef3;  /* szare tło*/
     --color-text: #1e2330;         /* podstawowy kolor tekstu*/
     --color-muted: #5d6474;        /* przygaszony tekst*/
-    --color-error: #c1121f;        /* czerwony komunikat błędu, gdy API nie odpowie, na przyszły error handling */
+    --color-error: #c1121f;        /* czerwony komunikat błędu */
+    --color-error-bg: #fff1f1;
     --color-on-primary: #ffffff;   /* tekst NA czerwonym tle: napisy w nagłówku i na przyciskach */
     --color-border: #d3d7df;
     --color-accent: #ffcb05;
@@ -87,13 +88,24 @@ textarea {
     border-radius: calc(var(--radius) / 2);
     color: inherit;
     background: var(--color-surface);
-    transition: border-color var(--transition);
+    transition: border-color var(--transition), background-color var(--transition);
 }
 
 input:focus,
 select:focus,
 textarea:focus {
     border-color: var(--color-primary);
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 2px;
+}
+
+input:user-invalid,
+textarea:user-invalid {
+    border-color: var(--color-error);
+    background: var(--color-error-bg);
 }
 
 textarea {
@@ -104,6 +116,17 @@ textarea {
     display: flex;
     flex-direction: column;
     gap: var(--space-xs);
+}
+
+.hint {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+}
+
+input:user-invalid + .hint,
+textarea:user-invalid + .hint {
+    color: var(--color-error);
+    font-weight: 600;
 }
 
 .muted {

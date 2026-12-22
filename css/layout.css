@@ -79,8 +79,11 @@
 }
 
 .page-info {
+    order: -1;
+    width: 100%;
     margin: 0;
     font-weight: 600;
+    text-align: center;
 }
 
 .team-form {
@@ -103,9 +106,7 @@
 
 .dialog-actions {
     display: flex;
-    flex-wrap: wrap;
     justify-content: center;
-    gap: var(--space-s);
     margin-top: var(--space-m);
 }
 
@@ -130,12 +131,21 @@
     }
 
     .search-form {
-        grid-template-columns: 1fr auto;
-        align-items: end;
+        grid-template-columns: 2fr 1fr;
+        align-items: start;
+    }
+
+    .form-actions {
+        grid-column: 1 / -1;
     }
 
     .pokemon-list {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .page-info {
+        order: 0;
+        width: auto;
     }
 }
 
